@@ -55,4 +55,28 @@ The design of the middleware API means that more-complex behavior can be compose
 Connect provides a method call **`use`** for combining middleware components. We are going to define two middleware functions and add them both to the application. The first function is the simple "Hello World" function. The second function is a logger.
 
 ```js
+const app = require('connect');
+// Prints HTTP method and requests URL and calls next()
+function logger(req, res, next) {
+   console.log('%s %s', req.method, req.url);
+   next();
+}
+
+// Ends response to HTTP request with "hello world"
+function hello(req, res) {
+   res.setHeader('Content-Type', 'text/plain');
+   res.end('hello world');
+}
+connect().use(logger).use(hello).listen(3000);
+```
+
+This middleware has two functions with different signatures. One with the next method and the other without the the next method. The component without the end method is to signify that this component finishes the HTTP response and never needs to give control back to the dispatcher.
+
+The use() function returns an instance of Connect application and it support method chaining. But the method chaining is not required. We can write something like
+
+```js
+const app = connect();
+app.use(logger);
+app.use(hello);
+app.listen(3000);
 ```
