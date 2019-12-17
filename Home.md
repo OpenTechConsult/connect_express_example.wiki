@@ -52,3 +52,7 @@ The design of the middleware API means that more-complex behavior can be compose
 
 ### Combining middleware
 
+Connect provides a method call **`use`** for combining middleware components. We are going to define two middleware functions and add them both to the application. The first function is the simple "Hello World" function. The second function is a logger.
+
+```js
+```
