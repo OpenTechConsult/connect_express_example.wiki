@@ -80,3 +80,6 @@ app.use(logger);
 app.use(hello);
 app.listen(3000);
 ```
+
+Now we are going to look at **why**  the ordering of middleware **.use()** call is important, and how to strategically  use the ordering to alter the way our application works.
+
