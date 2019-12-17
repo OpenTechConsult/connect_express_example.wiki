@@ -83,3 +83,8 @@ app.listen(3000);
 
 Now we are going to look at **why**  the ordering of middleware **.use()** call is important, and how to strategically  use the ordering to alter the way our application works.
 
+### Ordering Middleware
+
+Ordering middleware can affect how our application behave. Execution can be stopped by omitting nex(). Middleware can be combined to implement features such as authentication.
+
+Let consider the previous example where the logger component is used first followed by the hello component.
