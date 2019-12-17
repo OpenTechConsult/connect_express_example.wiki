@@ -72,7 +72,7 @@ connect().use(logger).use(hello).listen(3000);
 
 This middleware has two functions with different signatures. One with the next method and the other without the the next method. The component without the end method is to signify that this component finishes the HTTP response and never needs to give control back to the dispatcher.
 
-The use() function returns an instance of Connect application and it support method chaining. But the method chaining is not required. We can write something like
+The use() function returns an instance of Connect application and it support method chaining. But the method chaining is not required. We can write something like this :
 
 ```js
 const app = connect();
