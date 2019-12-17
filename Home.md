@@ -46,7 +46,7 @@ Next is a _callback function_ indicating that the component is done and the subs
 
 Before the middleware runs, Connect uses a **dispatcher** that takes in requests and hands them off to the first middleware component added to the application.
 
-![Life cycle of two HTTP requests making their way through the Connect server](/assets/requests_lifecycle.png "Connect HTTP request life cycle")
+![Life cycle of two HTTP requests making their way through the Connect server](https://github.com/OpenTechConsult/connect_express_example/blob/master/assets/requests_lifecycle.png "Connect HTTP request life cycle")
 
 The design of the middleware API means that more-complex behavior can be composed of smaller building blocks. In the next section we will see how to do this by combining components.
 
