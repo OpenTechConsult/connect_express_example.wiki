@@ -87,4 +87,23 @@ Now we are going to look at **why**  the ordering of middleware **.use()** call 
 
 Ordering middleware can affect how our application behave. Execution can be stopped by omitting nex(). Middleware can be combined to implement features such as authentication.
 
-Let consider the previous example where the logger component is used first followed by the hello component.
+Let consider the previous example where the logger component is used first followed by the hello component. In that example Connect logs to the stdout and then responds to HTTP request.
+
+But what would happen if the order of which the components were used is switched?
+
+```js
+const connect = require('connect');
+// Prints HTTP method and requests URL and calls next()
+function logger(req, res, next) {
+   console.log('%s %s', req.method, req.url);
+   next();
+}
+
+// Ends response to HTTP request with "hello world"
+function hello(req, res) {
+   res.setHeader('Content-Type', 'text/plain');
+   res.end('hello world');
+}
+connect().use(hello).use(logger).listen(3000);
+````
+In that case, the hello component is called first and respond to HTTP request as expected. But the logger is never called because hello never calls next(). The control is never passed back to the dispatcher to invoke the next middleware component. What we need to understand is that when a component doesn't call next() no remaining middleware in the chain will be invoked.
