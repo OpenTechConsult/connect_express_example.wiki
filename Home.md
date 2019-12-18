@@ -107,3 +107,5 @@ function hello(req, res) {
 connect().use(hello).use(logger).listen(3000);
 ````
 In that case, the hello component is called first and respond to HTTP request as expected. But the logger is never called because hello never calls next(). The control is never passed back to the dispatcher to invoke the next middleware component. What we need to understand is that when a component doesn't call next() no remaining middleware in the chain will be invoked.
+
+### Creating configurable middleware
