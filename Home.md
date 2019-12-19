@@ -109,3 +109,36 @@ connect().use(hello).use(logger).listen(3000);
 In that case, the hello component is called first and respond to HTTP request as expected. But the logger is never called because hello never calls next(). The control is never passed back to the dispatcher to invoke the next middleware component. What we need to understand is that when a component doesn't call next() no remaining middleware in the chain will be invoked.
 
 ### Creating configurable middleware
+
+Let's look at how to create configurable more generic and reusable middleware. Middleware follow a common pattern in order to provide configuration capabilities. That pattern is the use of **closure**. The structure of a simple  configurable middleware is as follow : 
+
+```js
+function setup(options) {
+    // setup logic
+
+    return function(req, res, next) {
+          // middleware logic
+    }
+}
+````
+
+Here is how this middleware is used
+
+> `app.use(setup({ some: 'options'}));`
+
+We will apply this technique to build three reusable, configurable middleware components
+
+* A logger component with a configurable printing format
+* A router component that invokes functions based on the requested URL
+* A URL rewriter component that converts URL slugs to IDs
+
+To begin with we are going to expand on the logger component to make it more configurable. To achieve that we just need to pass additional arguments to the middleware to change its behavior. Using a configurable component in our application look like this:
+```js
+const app = connect()
+                .use(logger(':method :url')) // logger accepts a string that describe the format it should print 
+                .use(hello);
+````
+
+To **implement** the configurable logger component, we first need to define a **setup** function that accepts a single string argument (we call it format). When **setup** is invoked, a ***function is returned*** and it is the middleware component that Connect. 
+
+The returned component retain access to the **format** variable  (thanks to closure) event  after the setup function has returned. The **logger** then replaces the _tokens_ in the format string wit
