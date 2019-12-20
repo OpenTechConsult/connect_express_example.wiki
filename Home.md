@@ -141,4 +141,12 @@ const app = connect()
 
 To **implement** the configurable logger component, we first need to define a **setup** function that accepts a single string argument (we call it format). When **setup** is invoked, a ***function is returned*** and it is the middleware component that Connect. 
 
-The returned component retain access to the **format** variable  (thanks to closure) event  after the setup function has returned. The **logger** then replaces the _tokens_ in the format string wit
+The returned component retain access to the **format** variable  (thanks to closure) event  after the setup function has returned. The **logger** then replaces the _tokens_ in the format string with the associated request properties, log to stdout and then calls next(). 
+The logger middleware component can now be .use() multiple time in a simple application with different configurations, or reuse this logger code in any number of _node-connect_ application.
+
+To use the logger middleware, you need to pass it a string that includes some of the properties found on the request object.
+
+> For example `.use(setup(':method :url'))` prints the HTTP method (GET, POST, and so forth) and URL of each request.
+
+
+
