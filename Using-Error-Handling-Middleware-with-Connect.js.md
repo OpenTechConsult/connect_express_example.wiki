@@ -14,4 +14,12 @@ In this part, we are going to use both types, and we'll learn how error-handling
 
 Let's consider the following middleware component which will throw a **ReferenceError** error because the function foo() is not defined by the application.
 
-
+```js
+.use((req, res) =>{
+   foo();
+   res.setHeader('Content-Type','text/plain');
+   res.end('End of the game');
+})
+.listen(3000);
+````
+When executing this portion of code, Connect will respond with a _500 status code_, a response body containing the _Internal Server Error_ and more information about the error. This is OK but in a real application, we might want to send those error to _logging deamon_.
