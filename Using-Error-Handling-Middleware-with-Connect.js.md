@@ -22,4 +22,4 @@ Let's consider the following middleware component which will throw a **Reference
 })
 .listen(3000);
 ````
-When executing this portion of code, Connect will respond with a _500 status code_, a response body containing the _Internal Server Error_ and more information about the error. This is OK but in a real application, we might want to send those error to _logging deamon_.
+When executing this portion of code, Connect will respond with a **_500 status code_**, a response body containing the **_Internal Server Error_** and more information about the error. This is OK but in a real application, we might want to send those error to **_logging deamon_**.
