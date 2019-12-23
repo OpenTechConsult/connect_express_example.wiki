@@ -1,1 +1,32 @@
-test
+# Handling Application Errors Ourselves
+
+Connect offers a way to handle application errors ourselves. This is done by using **error-handling middleware**. For example, in development we might want to _respond to the client with a JSON representation_ of the error for quick and easy reporting, whereas in production respond with a simple _Server Error_ so as not to expose sensitive information.
+
+Error-handling middleware function must be define to accept four (4) arguments - err, req, res, next - But regular middleware takes three (3) arguments.
+
+Here is a code listing of an error middleware :
+
+```js
+const env = process.env.NODE_ENV || 'development';
+
+// Error-handling middleware uses four arguments
+function errorHandler(err, req, res, next) {
+    
+    res.statusCode = 500;
+    switch (env) {
+        case 'development':
+            console.error('Error:');
+            console.error(err);
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify(err));
+            break;
+    
+        default:
+            res.end('Server error');
+            break;
+    }
+}
+module.exports = errorHandler;
+````
+
+
