@@ -28,5 +28,6 @@ function errorHandler(err, req, res, next) {
 }
 module.exports = errorHandler;
 ````
-
+> Use NODE_ENV to set the application's mode
+> A common Connect convention is to use the NODE_END environnement variable (**process.env.NODE_END**)
 
