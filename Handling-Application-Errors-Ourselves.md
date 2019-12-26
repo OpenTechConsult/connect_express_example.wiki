@@ -31,3 +31,6 @@ module.exports = errorHandler;
 > Use NODE_ENV to set the application's mode
 > A common Connect convention is to use the NODE_END environnement variable (**process.env.NODE_END**)
 
+When Connect encounters an error, it'll switch to invoking only error-handling middleware as shown in the following illustration.
+
+![The lifecycle of an HTTP request causing an error in the connect server](https://dpzbhybb2pdcj.cloudfront.net/cantelon2/Figures/06fig03_alt.jpg)
