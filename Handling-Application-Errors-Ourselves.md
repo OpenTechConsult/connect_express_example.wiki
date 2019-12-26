@@ -34,3 +34,6 @@ module.exports = errorHandler;
 When Connect encounters an error, it'll switch to invoking only error-handling middleware as shown in the following illustration.
 
 ![The lifecycle of an HTTP request causing an error in the connect server](https://dpzbhybb2pdcj.cloudfront.net/cantelon2/Figures/06fig03_alt.jpg)
+
+Let's imagine that allows people to authenticate to the administration area for a blog
+If the routing middleware component for the user causes an error, both the blog and admin middleware are skipped (because they don't act as error handling middleware. Connect will then see that errorHandler accepts the error argument and will invoke it.
